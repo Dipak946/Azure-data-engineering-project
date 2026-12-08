@@ -1,0 +1,16 @@
+{
+	"name": "adf-de-project-deep",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "southindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "40db0819-6c3c-478e-9bc8-f3e5669e6d45",
+		"tenantId": "a5736d37-ab94-4fc1-9fee-5e7a1147205b"
+	}
+}
