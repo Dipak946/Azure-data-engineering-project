@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"workspaceName": {
+			"value": "managed-dipak-work"
+		},
+		"managed-dipak-work-WorkspaceDefaultSqlServer_connectionString": {
+			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=tcp:managed-dipak-work.sql.azuresynapse.net,1433;Initial Catalog=@{linkedService().DBName}"
+		},
+		"managed-dipak-work-WorkspaceDefaultStorage_properties_typeProperties_url": {
+			"value": "https://managedsynapsede.dfs.core.windows.net"
+		}
+	}
+}
