@@ -94,12 +94,32 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('workspaceName'), '/SQL script 1')]",
+			"name": "[concat(parameters('workspaceName'), '/Creatr Schema')]",
 			"type": "Microsoft.Synapse/workspaces/sqlscripts",
 			"apiVersion": "2019-06-01-preview",
 			"properties": {
 				"content": {
-					"query": "SELECT\n    *\n    FROM\n        OPENROWSET(\n            BULK'https://deprojectdeep.dfs.core.windows.net/silver/ProductSubcategorie/',\n            FORMAT = 'PARQUET'\n    ) as queary1",
+					"query": "CREATE SCHEMA gold;",
+					"metadata": {
+						"language": "sql"
+					},
+					"currentConnection": {
+						"databaseName": "awdatabasedeep",
+						"poolName": "Built-in"
+					},
+					"resultLimit": 5000
+				},
+				"type": "SqlQuery"
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('workspaceName'), '/Screate views Gold')]",
+			"type": "Microsoft.Synapse/workspaces/sqlscripts",
+			"apiVersion": "2019-06-01-preview",
+			"properties": {
+				"content": {
+					"query": "CREATE VIEW gold.Works_TERR\nAS\nSELECT\n    *\n    FROM\n    OPENROWSET\n        (\n            BULK'https://deprojectdeep.blob.core.windows.net/silver/Works_Territories/',\n            FORMAT = 'PARQUET'\n        ) AS QUER7",
 					"metadata": {
 						"language": "sql"
 					},
