@@ -119,7 +119,7 @@
 			"apiVersion": "2019-06-01-preview",
 			"properties": {
 				"content": {
-					"query": "CREATE DATABASE SCOPED CREDENTIAL cred_dipak\nWITH\n    IDENTITY = 'managed identity'\n\nCREATE EXTERNAL DATA SOURCE souce_silver\nWITH\n(\n    LOCATION = 'https://deprojectdeep.blob.core.windows.net/silver',\n    CREDENTIAL = cred_dipak\n)\n\nCREATE EXTERNAL DATA SOURCE souce_gold\nWITH\n(\n    LOCATION = 'https://deprojectdeep.blob.core.windows.net/gold',\n    CREDENTIAL = cred_dipak\n)\n\nCREATE EXTERNAL FILE FORMAT format_parquet\nWITH\n(\n    FORMAT_TYPE = PARQUET,\n    DATA_COMPRESSION = 'org.apache.hadoop.io.compress.SnappyCodec'\n)\n\n\n\n\n\n\n\n\n\n\n",
+					"query": "CREATE DATABASE SCOPED CREDENTIAL cred_dipak\nWITH\n    IDENTITY = 'managed identity'\n\nCREATE EXTERNAL DATA SOURCE souce_silver\nWITH\n(\n    LOCATION = 'https://deprojectdeep.blob.core.windows.net/silver',\n    CREDENTIAL = cred_dipak\n)\n\nCREATE EXTERNAL DATA SOURCE souce_gold\nWITH\n(\n    LOCATION = 'https://deprojectdeep.blob.core.windows.net/gold',\n    CREDENTIAL = cred_dipak\n)\n\nCREATE EXTERNAL FILE FORMAT format_parquet\nWITH\n(\n    FORMAT_TYPE = PARQUET,\n    DATA_COMPRESSION = 'org.apache.hadoop.io.compress.SnappyCodec'\n)\n\n----CREATE EXTERNAL TABLE EXTERNALS\n\n\nCREATE EXTERNAL TABLE gold.extworksal17\nWITH\n(\n    LOCATION = 'extworksal17',\n    DATA_SOURCE = souce_gold,\n    FILE_FORMAT =  format_parquet\n) \nAS\nSELECT * FROM gold.Works_Sal2017\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
 					"metadata": {
 						"language": "sql"
 					},
