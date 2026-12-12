@@ -1,8 +1,8 @@
 {
-	"name": "SQL script 1",
+	"name": "Creatr Schema",
 	"properties": {
 		"content": {
-			"query": "SELECT\n    *\n    FROM\n        OPENROWSET(\n            BULK'https://deprojectdeep.dfs.core.windows.net/silver/ProductSubcategorie/',\n            FORMAT = 'PARQUET'\n    ) as queary1",
+			"query": "CREATE SCHEMA gold;",
 			"metadata": {
 				"language": "sql"
 			},
