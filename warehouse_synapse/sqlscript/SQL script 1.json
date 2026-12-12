@@ -1,0 +1,17 @@
+{
+	"name": "SQL script 1",
+	"properties": {
+		"content": {
+			"query": "SELECT\n    *\n    FROM\n        OPENROWSET(\n            BULK'https://deprojectdeep.dfs.core.windows.net/silver/ProductSubcategorie/',\n            FORMAT = 'PARQUET'\n    ) as queary1",
+			"metadata": {
+				"language": "sql"
+			},
+			"currentConnection": {
+				"databaseName": "awdatabasedeep",
+				"poolName": "Built-in"
+			},
+			"resultLimit": 5000
+		},
+		"type": "SqlQuery"
+	}
+}
